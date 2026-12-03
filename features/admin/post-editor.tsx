@@ -10,6 +10,8 @@ function dateField(date: string | null | undefined) {
 }
 export default function PostEditor({ initial, draftKey }: { initial?: Article; draftKey: string }) {
   const [key] = useState(draftKey);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [record, setRecord] = useState<Saved | undefined>(initial);
   const [title, setTitle] = useState(initial?.title ?? '');
   const [content, setContent] = useState(initial?.content ?? '');
@@ -160,7 +162,7 @@ export default function PostEditor({ initial, draftKey }: { initial?: Article; d
         <h1>{record ? '编辑文章' : '新建文章'}</h1>
         <span>{dirty ? '未保存' : record ? labels[record.status] : '草稿'}</span>
       </header>
-      <fieldset disabled={busy}>
+      <fieldset disabled={!ready || busy}>
         <label>
           标题
           <input

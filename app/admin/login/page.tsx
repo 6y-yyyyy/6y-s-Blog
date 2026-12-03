@@ -1,7 +1,9 @@
 'use client';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 
 export default function Login() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [message, setMessage] = useState(''),
     [pending, setPending] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -34,7 +36,7 @@ export default function Login() {
       <title>博主登录 · 6y's Blog</title>
       <meta name="robots" content="noindex" />
       <h1>博主登录</h1>
-      <form onSubmit={submit} className="login-form">
+      <form method="post" action="/api/auth/sign-in/email" onSubmit={submit} className="login-form">
         <label>
           邮箱
           <input type="email" name="email" autoComplete="username" required />
@@ -43,7 +45,7 @@ export default function Login() {
           密码
           <input type="password" name="password" autoComplete="current-password" required />
         </label>
-        <button disabled={pending}>{pending ? '登录中…' : '登录'}</button>
+        <button disabled={!ready || pending}>{pending ? '登录中…' : '登录'}</button>
         <p role="status">{message}</p>
       </form>
     </section>
