@@ -25,12 +25,7 @@ nav a:hover, .brand:hover { text-decoration: underline; }
 .post-list { list-style: none; padding: 0; }
 .versions { max-width: 70rem; }
 .version-entry { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: 2rem; border-top: 1px solid #c8c1b6; padding: 2rem 0; }
-.version-entry time { padding-top: .35em; font-family: Georgia, serif; }
-.version-entry h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.3; }
-.version-entry p, .version-entry dd { line-height: 1.85; }
-.version-entry dl { margin: 2rem 0 0; }
-.version-entry dt { margin-top: 1.4rem; font-weight: 600; }
-.version-entry dd { margin: .25rem 0 0; }
+.version-entry p { margin: 0; }
 @media (max-width: 650px) {
   .version-entry { grid-template-columns: 1fr; gap: .8rem; padding: 1.25rem 0; }
 }
