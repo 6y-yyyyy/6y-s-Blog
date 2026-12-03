@@ -1,9 +1,9 @@
-export const metadata = { title: '版本' };
+export const metadata = { title: 'Updates' };
 
 export default function Versions() {
   return (
     <section className="page versions">
-      <h1>版本</h1>
+      <h1 lang="en">Updates</h1>
       <article className="version-entry">
         <time dateTime="2026-12-03">2026 年 12 月 3 日</time>
         <div>
