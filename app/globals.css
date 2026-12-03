@@ -73,7 +73,7 @@ time { color: #645e53; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .chronicle { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); align-items: start; padding: clamp(4rem,12vh,9rem) 9vw max(5rem,34vh); }
-.chronicle.timeline { min-height: 100svh; }
+.chronicle.timeline { min-height: 100svh; padding-bottom: 56vh; }
 .period-index { position: sticky; top: 32vh; min-width: 0; align-self: start; }
 .period { color: #81796b; font-family: Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums tabular-nums; }
 .period span { display: block; font-size: clamp(3.2rem,8.2vw,8.4rem); font-weight: 400; letter-spacing: -.065em; line-height: 1; }
@@ -105,9 +105,10 @@ time { color: #645e53; }
 .reading-sheet { max-width: 54rem; min-height: 82vh; margin: auto; padding: clamp(1.5rem,6vw,5rem); background-color: #faf7ee; color: #302c25; box-shadow: 1px 1px 2px #42372324, 3px 8px 22px #40331f12;
   border-radius: 2px 5px 3px 1px / 6px 2px 5px 3px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23827058' opacity='.065' filter='url(%23p)' d='M0 0h170v170H0z'/%3E%3C/svg%3E"),
-  linear-gradient(157deg,transparent 46%,#8d795608 49.85%,#fffdf3a3 50.08%,transparent 55%),
-  linear-gradient(73deg,transparent 24%,#83705b07 37.9%,#fffdf17d 38.2%,transparent 53%);
-  background-size: 170px 170px, 539px 407px, 373px 517px; }
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='384'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.013 .021' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='3' lighting-color='%23fffcf4'%3E%3CfeDistantLight azimuth='211' elevation='48'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cpath opacity='.09' filter='url(%23f)' d='M0 0h384v384H0z'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(157deg,transparent 0 143px,#8d795608 154px,#fffdf35c 155px,transparent 179px 347px),
+  repeating-linear-gradient(76deg,transparent 0 67px,#83705b07 103px,#fffdf143 105px,transparent 129px 419px);
+  background-size: 170px 170px, 384px 384px, auto, auto; }
 .reading-back { display: inline-block; font: 1rem var(--display); color: #675d50; }
 .reading-sheet > time { display: block; margin: 3rem 0 .7rem; font: 1rem Georgia,serif; }
 .reading-sheet h1 { font: 500 clamp(1.9rem,4.3vw,3.35rem)/1.23 var(--display); margin: 0 0 1em; letter-spacing: -.025em; overflow-wrap: anywhere; }

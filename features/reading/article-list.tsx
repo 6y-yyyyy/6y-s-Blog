@@ -221,9 +221,9 @@ export default function ArticleList({ mode, initial, years = [], year = null }: 
             ))}
           </ol>
         ) : (
-          Array.from(byMonth, ([key, items], index) => {
+          Array.from(byMonth).map(([key, items], index, groups) => {
             const y = key.slice(0, 4),
-              first = index === 0 || rows[rows.indexOf(items[0]) - 1]?.day.slice(0, 4) !== y;
+              first = index === 0 || groups[index - 1][0].slice(0, 4) !== y;
             return (
               <section key={key} className="archive-month">
                 {first && (

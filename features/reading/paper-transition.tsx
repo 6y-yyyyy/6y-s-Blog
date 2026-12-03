@@ -45,8 +45,8 @@ function unfold(canvas: HTMLCanvasElement, sheet: HTMLElement, startX: number, s
           y: box.top + v * h + (b - 0.5) * 3,
           z: (a - 0.5) * 1.7,
         },
-        delay: 0.035 + 0.16 * Math.abs(u - 0.45) + 0.12 * b,
-        ridge: (a - 0.5) * Math.min(120, width * 0.13),
+        delay: 0.035 + 0.16 * Math.abs(u - 0.45) + 0.045 * (1 + Math.cos(v * Math.PI * 3 + u)),
+        ridge: (Math.sin(u * 16 + v * 6) * 0.48 + (a - 0.5) * 0.3) * Math.min(75, width * 0.085),
       });
     }
   for (let j = 0; j < rows; j++)
@@ -67,7 +67,7 @@ function unfold(canvas: HTMLCanvasElement, sheet: HTMLElement, startX: number, s
       ny = uz * vx - ux * vz,
       nz = ux * vy - uy * vx;
     const len = Math.hypot(nx, ny, nz) || 1;
-    return (0.32 * nx + 0.38 * ny + 0.24 * Math.abs(nz)) / len - 0.24;
+    return (0.24 * nx + 0.28 * ny + 0.17 * Math.abs(nz)) / len - 0.17;
   };
   let frame = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
