@@ -85,6 +85,8 @@ time { color: #645e53; }
 .chron-entry { position: relative; display: grid; grid-template-columns: 4.15rem 1fr; align-items: baseline; gap: .9rem; padding: 1.25rem 0 1.25rem clamp(1.3rem,2.8vw,3rem); min-height: 4.1rem; color: #696258; text-decoration: none; }
 .chron-rail .chron-entry::before { position: absolute; content: ""; left: -3px; top: 1.97rem; width: 7px; height: 7px; border-radius: 50%; background: #b4ab9c; }
 .chron-rail .chron-entry.current::before { background: #766c5c; }
+.chron-rail .chron-entry:focus { outline: none; }
+.chron-rail .chron-entry:focus-visible span { text-decoration: underline; text-underline-offset: .22em; }
 .chron-entry time { font: 1rem/1.5 Georgia,serif; color: #776e62; font-variant-numeric: tabular-nums; }
 .chron-entry span { font-size: clamp(1.05rem,1.6vw,1.4rem); line-height: 1.5; overflow-wrap: anywhere; transition: transform .18s ease; }
 .chron-entry.current, .chron-entry:hover, .chron-entry:focus-visible { color: #38352f; }
