@@ -44,11 +44,21 @@ export default function ArticleList({ mode, initial, years = [], year = null }: 
     const position = history.state?.readingPosition;
     if (position && typeof position.slug === 'string') setRestore(position);
     const reset = () => setRestore(null);
+    const rememberViewport = () => {
+      const previous: ReturnPosition | undefined = history.state?.readingPosition;
+      if (!previous) return;
+      const anchor = container.current?.querySelector<HTMLElement>('[data-slug="' + CSS.escape(previous.slug) + '"]');
+      if (anchor) history.replaceState({...history.state, readingPosition: {
+        slug: previous.slug, top: anchor.getBoundingClientRect().top, scroll: window.scrollY, pages: pages.current,
+      }}, '');
+    };
+    window.addEventListener('pagehide', rememberViewport);
     window.addEventListener('pageshow', refreshOnHistoryRestore);
     window.addEventListener('wheel', reset, { passive: true });
     window.addEventListener('touchstart', reset, { passive: true });
     return () => {
       request.current?.abort();
+      window.removeEventListener('pagehide', rememberViewport);
       window.removeEventListener('pageshow', refreshOnHistoryRestore);
       window.removeEventListener('wheel', reset);
       window.removeEventListener('touchstart', reset);
@@ -97,9 +107,6 @@ export default function ArticleList({ mode, initial, years = [], year = null }: 
         window.scrollBy(0, row.getBoundingClientRect().top - restore.top);
         row.focus({ preventScroll: true });
       } else window.scrollTo(0, restore.scroll);
-      const state = { ...history.state };
-      delete state.readingPosition;
-      history.replaceState(state, '');
       setRestore(null);
     });
     return () => cancelAnimationFrame(frame);
