@@ -17,6 +17,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
           <nav aria-label="站点导航">
             <Link href="/archive">Archive</Link>
             <Link href="/about">About</Link>
+            <Link href="/versions">版本</Link>
           </nav>
         </header>
         <main id="content">{children}</main>
