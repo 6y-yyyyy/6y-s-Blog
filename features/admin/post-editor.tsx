@@ -11,7 +11,6 @@ function dateField(date: string | null | undefined) {
 export default function PostEditor({ initial, draftKey }: { initial?: Article; draftKey: string }) {
   const [key] = useState(draftKey);
   const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
   const [record, setRecord] = useState<Saved | undefined>(initial);
   const [title, setTitle] = useState(initial?.title ?? '');
   const [content, setContent] = useState(initial?.content ?? '');
@@ -24,12 +23,20 @@ export default function PostEditor({ initial, draftKey }: { initial?: Article; d
   const body = useRef<HTMLTextAreaElement>(null);
   const retry = useRef({ signature: '', operation: '' });
   const working = useRef(false);
+  const leavingAfterSave = useRef(false);
+  useEffect(() => {
+    setReady(true);
+    if (initial && window.location.hash === '#saved') {
+      setMessage('已保存 · ' + labels[initial.status]);
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+  }, [initial]);
 
   useEffect(() => {
     if (!dirty) return;
     let confirmed = false;
     const leave = (event: BeforeUnloadEvent) => {
-      if (!confirmed) {
+      if (!confirmed && !leavingAfterSave.current) {
         event.preventDefault();
         event.returnValue = '';
       }
@@ -124,10 +131,14 @@ export default function PostEditor({ initial, draftKey }: { initial?: Article; d
         setMessage(result.error);
         return;
       }
+      if (!record) {
+        leavingAfterSave.current = true;
+        window.location.replace('/admin/posts/' + result.saved.id + '/edit#saved');
+        return;
+      }
       setRecord(result.saved);
       setDate(dateField(result.saved.publishedAt));
       setDirty(false);
-      window.history.replaceState(null, '', '/admin/posts/' + result.saved.id + '/edit');
       setMessage('已保存 · ' + labels[result.saved.status]);
     } catch {
       setMessage('连接中断，输入已保留，可以重试。');
