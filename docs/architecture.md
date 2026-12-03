@@ -16,11 +16,35 @@
 | 媒体 | 私有对象存储，通过应用授权读取 | 文章转私密以后，旧图片地址的下次请求也必须重新检查权限。房间美术等始终公开的静态素材可单独缓存。 |
 | 管理 | 服务端会话、成熟的身份验证库、受保护的 Markdown 编辑器 | 仅预置博主账号。访客阅读不创建账号。编辑器和管理凭据留在管理边界内。 |
 
-这些是下一阶段的技术建议。M0 确认具体版本、数据库与托管方后再增加依赖和配置。域名、付费资源和上线操作在部署阶段单独确定。
+M1 本地基线使用 Node.js 24.16.0、npm 11.13.0、Next.js 16.5.0、React 19.3.1、TypeScript 5.9.3、pg 8.23.1。开发机验证使用独立的 PostgreSQL 19.0。依赖补丁版本锁在 package-lock.json。媒体存储、身份库以及生产供应商仍按各阶段选定。
 
 框架的服务端/客户端组件边界支持按交互拆分。数据库唯一约束用于保证 slug 的唯一性，浏览器的指针捕获可在手势移出绳头后继续接收移动事件。[Next.js 组件文档](https://nextjs.org/docs/app/getting-started/server-and-client-components) · [PostgreSQL 约束文档](https://www.postgresql.org/docs/current/ddl-constraints.html) · [MDN 指针事件](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
 
 ## 2. 一次请求经过哪些模块
+
+### M1 本地运行
+
+使用 Node.js 24 和 npm，以仓库根目录为工作目录。先准备一个独立的 PostgreSQL 空库，以及可在该库建表的开发账号。预览环境单独设置 `DATABASE_URL`，只连接预览库。
+
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+# 将 .env.local 中的 DATABASE_URL 改为自己的测试库连接串
+npm run db:migrate
+npm run dev
+```
+
+打开 [本地首页](http://localhost:3000)。迁移在一个事务内获取数据库锁，重复执行时跳过已应用且校验和一致的文件。修改已执行的迁移会报错，需要新增迁移文件。应用与迁移脚本都支持通过环境变量提供连接串。
+
+生产模式本地预览时，先停止开发服务器，再依次执行以下命令。类型检查和构建可在没有连接串时完成；启动后的文章列表与详情需要已迁移的数据库。
+
+```powershell
+npm run typecheck
+npm run build
+npm run start
+```
+
+### 模块关系
 
 ```mermaid
 flowchart LR
